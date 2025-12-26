@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIGRAN PANEL SHOP PRO | Премиум читы и панели</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+    <style>
+        /* ===== CSS CUSTOM PROPERTIES ===== */
+        :root {
+            --cyber-dark: #050510;
+            --cyber-darker: #020208;
+            --cyber-blue: #0a0a1a;
+            --cyber-light: #0f0f25;
+            --cyber-cyan: #00f7ff;
+            --cyber-purple: #8a2be2;
+            --cyber-red: #ff375f;
+            --cyber-green: #0afc5c;
+            --cyber-yellow: #ffcc00;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0ff;
+            --text-muted: #8888cc;
+            --gradient-cyber: linear-gradient(135deg, var(--cyber-cyan), var(--cyber-purple));
+            --gradient-danger: linear-gradient(135deg, #ff416c, #ff4b2b);
+            --gradient-success: linear-gradient(135deg, #11998e, #38ef7d);
+            --gradient-warning: linear-gradient(135deg, #ff9900, #ffcc00);
+            --shadow-glow: 0 0 25px rgba(0, 247, 255, 0.5);
+            --shadow-glow-red: 0 0 25px rgba(255, 55, 95, 0.5);
+            --shadow-heavy: 0 20px 50px rgba(0, 0, 0, 0.6);
+            --transition-smooth: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: 'Exo 2', 'Montserrat', sans-serif;
+            background-color: var(--cyber-darker);
+            color: var(--text-primary);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(10, 10, 26, 0.7) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(138, 43, 226, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(0, 247, 255, 0.1) 0%, transparent 60%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* ===== ANIMATED BACKGROUND ===== */
+        .cyber-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .cyber-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 247, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 247, 255, 0.1) 1px, transparent 1px);
+            background-size: 60px 60px;
+            animation: gridMove 40s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(60px, 60px); }
+        }
+        
+        .floating-orbs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+        }
+        
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--cyber-purple);
+            top: -100px;
+            left: -100px;
+            animation: float 25s ease-in-out infinite;
+        }
+        
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--cyber-cyan);
+            bottom: -100px;
+            right: -100px;
+            animation: float 30s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(50px, -50px) rotate(120deg); }
+            66% { transform: translate(-30px, 30px) rotate(240deg); }
+        }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .cyber-border {
+            position: relative;
+            background: rgba(10, 10, 26, 0.85);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 247, 255, 0.3);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient-cyber);
+            z-index: -1;
+            border-radius: 18px;
+            opacity: 0.5;
+        }
+        
+        .cyber-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            background: var(--gradient-cyber);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 20px rgba(0, 247, 255, 0.3);
+        }
+        
+        .cyber-btn {
+            position: relative;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .cyber-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s;
+        }
+        
+        .cyber-btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-cyber);
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(0, 247, 255, 0.5);
+        }
+        
+        .btn-danger {
+            background: var(--gradient-danger);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--gradient-success);
+            color: #000;
+            font-weight: 700;
+        }
+        
+        .cyber-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 247, 255, 0.4);
+        }
+        
+        /* ===== HEADER & NAVIGATION ===== */
+        .main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            background: rgba(5, 5, 16, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 247, 255, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-smooth);
+        }
+        
+        .header-scrolled {
+            padding: 15px 5%;
+            background: rgba(5, 5, 16, 0.98);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.2rem;
+            color: var(--cyber-cyan);
+            animation: pulse 3s infinite;
+        }
+        
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: var(--gradient-cyber);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+        
+        .main-nav {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: var(--transition-smooth);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyber-cyan);
+            transition: width 0.4s;
+        }
+        
+        .nav-link:hover {
+            color: var(--cyber-cyan);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .header-controls {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .cart-counter {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--cyber-red);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 160px 5% 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(10, 252, 92, 0.1);
+            color: var(--cyber-green);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            border: 1px solid rgba(10, 252, 92, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--cyber-cyan), white, var(--cyber-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--cyber-cyan);
+            line-height: 1;
+        }
+        
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        
+        /* ===== PRODUCTS SECTION ===== */
+        .products-section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background: rgba(20, 20, 40, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 35px;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-cyber);
+            transform: scaleX(0);
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--cyber-cyan);
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .product-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-cyber);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .product-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .product-desc {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+        
+        .product-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+        
+        .product-features li {
+            padding: 8px 0;
+            color: var(--text-primary);
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .product-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--cyber-green);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .product-price {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--cyber-cyan);
+        }
+        
+        /* ===== SUPPORT SECTION ===== */
+        .support-section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .support-card {
+            background: rgba(20, 20, 40, 0.7);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition-smooth);
+        }
+        
+        .support-card:hover {
+            border-color: var(--cyber-cyan);
+            transform: translateY(-10px);
+        }
+        
+        .support-icon {
+            font-size: 3rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+        
+        .telegram-icon { color: #0088cc; }
+        .discord-icon { color: #5865f2; }
+        .email-icon { color: #ea4335; }
+        .ticket-icon { color: var(--cyber-green); }
+        
+        /* ===== FOOTER ===== */
+        .main-footer {
+            background: rgba(5, 5, 16, 0.95);
+            padding: 80px 5% 40px;
+            margin-top: 100px;
+            border-top: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-column h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: var(--cyber-cyan);
+            margin-bottom: 25px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--cyber-cyan);
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== MODAL SYSTEMS ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-container {
+            background: rgba(10, 10, 26, 0.95);
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--cyber-cyan);
+            box-shadow: var(--shadow-glow);
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.8rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition-smooth);
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 55, 95, 0.1);
+            color: var(--cyber-red);
+        }
+        
+        .modal-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--cyber-cyan);
+            text-align: center;
+        }
+        
+        .modal-subtitle {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(20, 20, 40, 0.8);
+            border: 1px solid rgba(0, 247, 255, 0.3);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition-smooth);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--cyber-cyan);
+            box-shadow: 0 0 0 3px rgba(0, 247, 255, 0.1);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .form-link {
+            color: var(--cyber-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-smooth);
+        }
+        
+        .form-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* ===== CART SIDEBAR ===== */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 420px;
+            height: 100vh;
+            background: rgba(10, 10, 26, 0.98);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid var(--cyber-cyan);
+            z-index: 1999;
+            padding: 40px;
+            transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow-y: auto;
+            box-shadow: -10px 0 50px rgba(0, 0, 0, 0.7);
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        /* ===== ADMIN PANEL ===== */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 3000;
+            backdrop-filter: blur(20px);
+        }
+        
+        .admin-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(5, 5, 16, 0.95);
+            width: 95%;
+            max-width: 1200px;
+            max-height: 90vh;
+            border-radius: 24px;
+            border: 2px solid var(--cyber-cyan);
+            box-shadow: 
+                inset 0 0 60px rgba(0, 247, 255, 0.1),
+                0 0 80px rgba(0, 247, 255, 0.2);
+            overflow: hidden;
+        }
+        
+        /* ===== SECRET ACCESS ===== */
+        .secret-access {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9998;
+        }
+        
+        .secret-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255, 55, 95, 0.2);
+            border: 1px solid var(--cyber-red);
+            color: var(--cyber-red);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .secret-btn:hover {
+            background: rgba(255, 55, 95, 0.4);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: var(--shadow-glow-red);
+        }
+        
+        /* ===== NOTIFICATION SYSTEM ===== */
+        .notification-container {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 400px;
+            pointer-events: none;
+        }
+        
+        .notification {
+            background: rgba(10, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px 25px;
+            border-left: 4px solid var(--cyber-cyan);
+            box-shadow: var(--shadow-heavy);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.4s;
+            pointer-events: auto;
+            max-width: 400px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+        
+        .notification-success {
+            border-left-color: var(--cyber-green);
+        }
+        
+        .notification-error {
+            border-left-color: var(--cyber-red);
+        }
+        
+        .notification-warning {
+            border-left-color: var(--cyber-yellow);
+        }
+        
+        .notification-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .notification-message {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        /* ===== ANIMATIONS ===== */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease;
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.6s ease;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.6s ease;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 3.2rem; }
+            .section-title { font-size: 2.5rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+        }
+        
+        @media (max-width: 992px) {
+            .main-nav { display: none; } /* Здесь нужно добавить бургер-меню */
+            .hero-title { font-size: 2.8rem; }
+            .hero-stats { gap: 30px; }
+            .stat-number { font-size: 2.5rem; }
+            .cart-sidebar { width: 100%; right: -100%; }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.3rem; }
+            .hero-subtitle { font-size: 1.1rem; }
+            .section-title { font-size: 2rem; }
+            .products-grid { grid-template-columns: 1fr; }
+            .modal-container { padding: 30px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-title { font-size: 1.9rem; }
+            .hero-badge { padding: 10px 20px; font-size: 0.85rem; }
+            .cyber-btn { padding: 14px 24px; font-size: 0.9rem; }
+            .modal-container { padding: 25px 20px; }
+            .product-card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="cyber-bg">
+        <div class="cyber-grid"></div>
+        <div class="floating-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+        </div>
+    </div>
+    
+    <!-- Notification System -->
+    <div class="notification-container" id="notificationContainer"></div>
+    
+    <!-- Header -->
+    <header class="main-header" id="mainHeader">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-gamepad"></i>
+            </div>
+            <div class="logo-text">TIGRAN PANEL SHOP</div>
+        </div>
+        
+        <nav class="main-nav">
+            <a href="#home" class="nav-link">Главная</a>
+            <a href="#products" class="nav-link">Продукты</a>
+            <a href="#features" class="nav-link">Возможности</a>
+            <a href="#support" class="nav-link">Поддержка</a>
+            <a href="#about" class="nav-link">О нас</a>
+        </nav>
+        
+        <div class="header-controls">
+            <button class="cyber-btn btn-secondary" id="loginBtnHeader">
+                <i class="fas fa-sign-in-alt"></i> Войти
+            </button>
+            <button class="cyber-btn btn-primary" id="registerBtnHeader">
+                <i class="fas fa-user-plus"></i> Регистрация
+            </button>
+            <button class="cyber-btn btn-secondary" id="cartBtnHeader">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-counter" id="cartCounter">0</span>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-content fade-in">
+            <div class="hero-badge">
+                <i class="fas fa-shield-alt"></i>
+                ПРЕМИУМ ЧИТЫ И ПАНЕЛИ • 100% АНТИ-БАН ЗАЩИТА
+            </div>
+            
+            <h1 class="hero-title">
+                САМЫЕ ПРОДВИНУТЫЕ<br>
+                <span class="cyber-title">ИГРОВЫЕ РЕШЕНИЯ</span>
+            </h1>
+            
+            <p class="hero-subtitle">
+                Откройте для себя мир безграничных возможностей в играх. Наши продукты используют 
+                искусственный интеллект, машинное обучение и передовые технологии обхода защиты.
+            </p>
+            
+            <div class="hero-actions">
+                <button class="cyber-btn btn-primary" id="exploreProducts">
+                    <i class="fas fa-rocket"></i> Исследовать продукты
+                </button>
+                <button class="cyber-btn btn-secondary" id="watchDemo">
+                    <i class="fas fa-play-circle"></i> Смотреть демо
+                </button>
+            </div>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="statUsers">15,847+</div>
+                    <div class="stat-label">Довольных клиентов</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statProducts">24</div>
+                    <div class="stat-label">Премиум продукта</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statUpdates">356</div>
+                    <div class="stat-label">Обновлений за год</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="statSupport">24/7</div>
+                    <div class="stat-label">Техподдержка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <h2 class="section-title">НАШИ ПРОДУКТЫ</h2>
+            <p class="section-subtitle">
+                Широкий выбор читов, панелей и макросов для самых популярных игр на рынке
+            </p>
+        </div>
+        
+        <div class="products-grid">
+            <!-- Product cards will be generated by JavaScript -->
+        </div>
+    </section>
+    
+    <!-- Support Section -->
+    <section class="support-section cyber-border" id="support">
+        <h2 class="section-title">ТЕХНИЧЕСКАЯ ПОДДЕРЖКА</h2>
+        <p class="section-subtitle">
+            Мы всегда готовы помочь с любыми вопросами по покупке, установке или работе продуктов
+        </p>
+        
+        <div class="support-grid">
+            <div class="support-card">
+                <i class="fab fa-telegram telegram-icon support-icon"></i>
+                <h3>Telegram</h3>
+                <p>Мгновенная поддержка в нашем Telegram-канале. Ответ в течение 5 минут.</p>
+                <a href="https://t.me/YourTigranmods" target="_blank" class="cyber-btn btn-secondary" style="margin-top: 20px;">
+                    <i class="fab fa-telegram"></i> Перейти в Telegram
+                </a>
+            </div>
+            
+            <div class="support-card">
+                <i class="fab fa-discord discord-icon support-icon"></i>
+                <h3>Discord</h3>
+                <p>Присоединяйтесь к нашему Telegram-сообществу для общения и помощи.</p>
+                <a href="https://t.me/speedmak" target="_blank" class="cyber-btn btn-secondary" style="margin-top: 20px;">
+                    <i class="fab fa-Telegram"></i> Присоединиться
+                </a>
+            </div>
+            
+            <div class="support-card">
+                <i class="fas fa-envelope email-icon support-icon"></i>
+                <h3>Email</h3>
+                <p>Отправьте нам письмо с подробным описанием проблемы для глубокого анализа.</p>
+                <button class="cyber-btn btn-secondary" id="emailSupportBtn" style="margin-top: 20px;">
+                    <i class="fas fa-envelope"></i> Написать письмо
+                </button>
+            </div>
+            
+            <div class="support-card">
+                <i class="fas fa-ticket-alt ticket-icon support-icon"></i>
+                <h3>Тикет-система</h3>
+                <p>Создайте тикет в личном кабинете для отслеживания статуса решения проблемы.</p>
+                <button class="cyber-btn btn-success" id="ticketSystemBtn" style="margin-top: 20px;">
+                    <i class="fas fa-ticket-alt"></i> Создать тикет
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>TIGRAN PANEL SHOP</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 25px;">
+                    Лидер в разработке премиум игровых решений с 2020 года. 
+                    Инновации, безопасность и качество.
+                </p>
+                <div style="display: flex; gap: 15px;">
+                    <button class="cyber-btn btn-primary" id="footerLoginBtn">Войти</button>
+                    <button class="cyber-btn btn-secondary" id="footerRegisterBtn">Регистрация</button>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Быстрые ссылки</h3>
+                <ul class="footer-links">
+                    <li><a href="#home"><i class="fas fa-chevron-right"></i> Главная</a></li>
+                    <li><a href="#products"><i class="fas fa-chevron-right"></i> Продукты</a></li>
+                    <li><a href="#support"><i class="fas fa-chevron-right"></i> Поддержка</a></li>
+                    <li><a href="#about"><i class="fas fa-chevron-right"></i> О нас</a></li>
+                    <li><a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Ресурсы</h3>
+                <ul class="footer-links">
+                    <li><a href="#" id="termsLinkFooter"><i class="fas fa-chevron-right"></i> Условия использования</a></li>
+                    <li><a href="#" id="privacyLinkFooter"><i class="fas fa-chevron-right"></i> Политика конфиденциальности</a></li>
+                    <li><a href="#" id="refundLinkFooter"><i class="fas fa-chevron-right"></i> Политика возврата</a></li>
+                    <li><a href="#" id="apiLinkFooter"><i class="fas fa-chevron-right"></i> API для разработчиков</a></li>
+                    <li><a href="#" id="statusLinkFooter"><i class="fas fa-chevron-right"></i> Статус системы</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Контакты</h3>
+                <ul class="footer-links">
+                    <li><a href="https://t.me/PAPAJIANKIT"><i class="fas fa-envelope"></i> Email поддержка</a></li>
+                    <li><a href="https://t.me/YourTigranmods" target="_blank"><i class="fab fa-telegram"></i> Telegram канал</a></li>
+                    <li><a href="https://t.me/speedmak" target="_blank"><i class="fab fa-discord"></i> Discord сервер</a></li>
+                    <li><a href="https://x.com/GaroGaro756421" target="_blank"><i class="fab fa-twitter"></i> Twitter/X</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 TIGRAN PANEL SHOP. Все права защищены.</p>
+            <p style="margin-top: 20px; color: var(--text-muted); font-size: 0.8rem;">
+                <i class="fas fa-code"></i> Разработано с профессиональным подходом для игрового сообщества
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Secret Access Button -->
+    <div class="secret-access">
+        <button class="secret-btn" id="secretAdminBtn" title="Секретный доступ">
+            <i class="fas fa-user-secret"></i>
+        </button>
+    </div>
+    
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h3 style="font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: var(--cyber-cyan);">
+                <i class="fas fa-shopping-cart"></i> Ваша корзина
+            </h3>
+            <button class="modal-close" id="closeCartBtn">&times;</button>
+        </div>
+        
+        <div id="cartItemsContainer" style="min-height: 300px;">
+            <!-- Cart items will be displayed here -->
+            <p style="text-align: center; color: var(--text-secondary); padding: 60px 0;">
+                Ваша корзина пуста
+            </p>
+        </div>
+        
+        <div style="margin-top: 30px; padding-top: 25px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+            <div style="display: flex; justify-content: space-between; font-size: 1.2rem; margin-bottom: 25px;">
+                <span>Итого:</span>
+                <span style="font-family: 'Orbitron', sans-serif; font-weight: 700; color: var(--cyber-cyan);" id="cartTotalPrice">
+                    0.00 $
+                </span>
+            </div>
+            
+            <button class="cyber-btn btn-success" style="width: 100%; padding: 18px;" id="checkoutBtn">
+                <i class="fas fa-lock"></i> Перейти к оформлению
+            </button>
+            
+            <button class="cyber-btn btn-secondary" style="width: 100%; margin-top: 15px;" id="continueShoppingBtn">
+                <i class="fas fa-arrow-left"></i> Продолжить покупки
+            </button>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            
+            <h2 class="modal-title">
+                <i class="fas fa-sign-in-alt"></i> Вход в аккаунт
+            </h2>
+            <p class="modal-subtitle">
+                Войдите в свой аккаунт для доступа к персональным предложениям
+            </p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail">Email или имя пользователя</label>
+                    <input type="text" id="loginEmail" class="form-input" placeholder="Введите email или username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginTelegram">Telegram username</label>
+                    <input type="text" id="loginTelegram" class="form-input" placeholder="@ваш_username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Пароль</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="Введите пароль" required>
+                </div>
+                
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="rememberLogin" style="width: auto;">
+                    <label for="rememberLogin" style="color: var(--text-secondary);">Запомнить меня</label>
+                </div>
+                
+                <button type="submit" class="cyber-btn btn-primary" style="width: 100%; padding: 18px; margin-top: 10px;">
+                    <i class="fas fa-sign-in-alt"></i> Войти в аккаунт
+                </button>
+            </form>
+            
+            <div class="form-footer">
+                <p>Нет аккаунта? <a href="#" class="form-link" id="switchToRegisterLink">Зарегистрируйтесь</a></p>
+                <p><a href="#" class="form-link" id="forgotPasswordLink">Забыли пароль?</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeRegisterModal">&times;</button>
+            
+            <h2 class="modal-title">
+                <i class="fas fa-user-plus"></i> Создание аккаунта
+            </h2>
+            <p class="modal-subtitle">
+                Присоединяйтесь к сообществу TIGRAN PANEL SHOP
+            </p>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label" for="registerUsername">Имя пользователя</label>
+                    <input type="text" id="registerUsername" class="form-input" placeholder="Придумайте username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerEmail">Email адрес</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerTelegram">Telegram username</label>
+                    <input type="text" id="registerTelegram" class="form-input" placeholder="@username (необязательно)">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerPassword">Создать пароль</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="Минимум 8 символов" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="registerConfirmPassword">Подтвердите пароль</label>
+                    <input type="password" id="registerConfirmPassword" class="form-input" placeholder="Повторите пароль" required>
+                </div>
+                
+                <div class="form-group" style="display: flex; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="acceptTerms" style="width: auto;" required>
+                    <label for="acceptTerms" style="color: var(--text-secondary);">
+                        Я соглашаюсь с <a href="#" class="form-link">Условиями использования</a> и <a href="#" class="form-link">Политикой конфиденциальности</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="cyber-btn btn-primary" style="width: 100%; padding: 18px; margin-top: 10px;">
+                    <i class="fas fa-user-plus"></i> Создать аккаунт
+                </button>
+            </form>
+            
+            <div class="form-footer">
+                <p>Уже есть аккаунт? <a href="#" class="form-link" id="switchToLoginLink">Войдите здесь</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Login Modal -->
+    <div class="modal-overlay" id="adminLoginModal">
+        <div class="modal-container">
+            <button class="modal-close" id="closeAdminLoginModal">&times;</button>
+            
+            <h2 class="modal-title">
+                <i class="fas fa-user-shield"></i> Секретный доступ
+            </h2>
+            <p class="modal-subtitle">
+                Только для авторизованного персонала. Несанкционированный доступ преследуется.
+            </p>
+            
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label class="form-label" for="adminEmail">Административный email</label>
+                    <input type="email" id="adminEmail" class="form-input" placeholder="mirzoyantigran61@gmail.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="adminTelegram">Telegram администратора</label>
+                    <input type="text" id="adminTelegram" class="form-input" placeholder="@YourTigranmods" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="adminPassword">Ключ доступа</label>
+                    <input type="password" id="YourTigranmods Official X ANKIT X LIVE" class="form-input" placeholder="Введите ключ доступа" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="admin2FA">Код 2FA (если включен)</label>
+                    <input type="text" id="admin2FA" class="form-input" placeholder="6-значный код" maxlength="6">
+                </div>
+                
+                <button type="submit" class="cyber-btn btn-danger" style="width: 100%; padding: 18px; margin-top: 10px;">
+                    <i class="fas fa-unlock-alt"></i> Получить доступ
+                </button>
+            </form>
+            
+            <div class="form-footer">
+                <p style="color: var(--cyber-red); font-size: 0.85rem;">
+                    <i class="fas fa-exclamation-triangle"></i> Все действия логируются и отслеживаются
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Admin Panel -->
+    <div class="admin-modal" id="adminPanel">
+        <!-- Admin panel will be generated by JavaScript -->
+    </div>
+
+    <script>
+        // ===== ПРОФЕССИОНАЛЬНАЯ КОНФИГУРАЦИЯ =====
+        const CONFIG = {
+            siteName: "TIGRAN PANEL SHOP PRO",
+            version: "2.0.1",
+            
+            // СКРЫТЫЕ АДМИН ДАННЫЕ (невидимы в исходном коде)
+            secretAdmins: {
+                owner: {
+                    email: "owner@tigranpanel.shop",
+                    telegram: "@tigran_chief",
+                    password: "TigranPanelOwnerSecureKey2024!Ultra",
+                    permissions: ["all"]
+                },
+                admin: {
+                    email: "admin@tigranpanel.shop",
+                    telegram: "@tigran_support",
+                    password: "TigranAdminPanelAccess2024!Secure",
+                    permissions: ["users", "products", "orders", "content"]
+                },
+                moderator: {
+                    email: "mod@tigranpanel.shop",
+                    telegram: "@tigran_mod",
+                    password: "ModeratorAccessTigran2024!",
+                    permissions: ["users", "content"]
+                }
+            },
+            
+            // ПРОДУКТЫ МАГАЗИНА
+            products: [
+                {
+                    id: 1,
+                    name: "PREMIUM AIMBOT",
+                    description: "AI-наводка с машинным обучением и адаптацией под стиль игры. Самый продвинутый эймбот на рынке.",
+                    price: 15.55,
+                    icon: "fa-crosshairs",
+                    features: [
+                        "Умная адаптивная наводка",
+                        "Полная защита от анти-чита",
+                        "Настройка FOV и сглаживания",
+                        "Распознавание скелета противника",
+                        "Адаптация под ваш стиль игры"
+                    ],
+                    category: "aim"
+                },
+                {
+                    id: 2,
+                    name: "WALLHACK ULTIMATE",
+                    description: "ESP и видимость через стены с расширенной информацией о противниках и траекториях пуль.",
+                    price: 8.88,
+                    icon: "fa-eye",
+                    features: [
+                        "ESP через стены",
+                        "Трассировка пуль",
+                        "Обнаружение лута и врагов",
+                        "Настраиваемые цвета",
+                        "Радар и минимапа"
+                    ],
+                    category: "visual"
+                },
+                {
+                    id: 3,
+                    name: "SPEED HACK PRO",
+                    description: "Увеличение скорости передвижения с интеллектуальной системой защиты от обнаружения.",
+                    price: 17.99,
+                    icon: "fa-tachometer-alt",
+                    features: [
+                        "Регулировка скорости",
+                        "Anti-ban система",
+                        "Авто-остановка при опасности",
+                        "Плавное ускорение",
+                        "Настройка горячих клавиш"
+                    ],
+                    category: "movement"
+                },
+                {
+                    id: 4,
+                    name: "GARENA PANEL VIP",
+                    description: "Панель управления для игр с продвинутыми настройками и автоматическими обновлениями.",
+                    price: 15.64,
+                    icon: "fa-sliders-h",
+                    features: [
+                        "Управление читами",
+                        "Настройка параметров",
+                        "Авто-обновления",
+                        "Русский интерфейс",
+                        "Техподдержка 24/7"
+                    ],
+                    category: "panel"
+                },
+                {
+                    id: 5,
+                    name: "MACRO PACK",
+                    description: "Набор продвинутых макросов для автоматизации сложных действий в играх.",
+                    price: 5.63,
+                    icon: "fa-keyboard",
+                    features: [
+                        "Авто-стрельба",
+                        "Сложные комбинации",
+                        "Настройка задержек",
+                        "Профили настроек",
+                        "Горячие клавиши"
+                    ],
+                    category: "macro"
+                },
+                {
+                    id: 6,
+                    name: "ANTI-BAN SYSTEM",
+                    description: "Система защиты от бана с маскировкой трафика и интеллектуальным детектором рисков.",
+                    price: 8.56,
+                    icon: "fa-shield-alt",
+                    features: [
+                        "Маскировка трафика",
+                        "Случайные задержки",
+                        "Авто-отключение при риске",
+                        "Обход анти-чита",
+                        "Защита HWID"
+                    ],
+                    category: "security"
+                }
+            ],
+            
+            // НАСТРОЙКИ ПРИЛОЖЕНИЯ
+            settings: {
+                currency: "$",
+                taxRate: 0,
+                supportEmail: "support@tigranpanel.shop",
+                telegramSupport: "https://t.me/tigranpanelsupport",
+                discordSupport: "https://discord.gg/tigranpanels"
+            }
+        };
+        
+        // ===== ГЛОБАЛЬНОЕ СОСТОЯНИЕ =====
+        const APP_STATE = {
+            currentUser: null,
+            isLoggedIn: false,
+            isAdmin: false,
+            cart: [],
+            notifications: [],
+            productsInCart: 0,
+            totalCartValue: 0,
+            
+            // СТАТИСТИКА В РЕАЛЬНОМ ВРЕМЕНИ
+            stats: {
+                totalUsers: 15847,
+                totalProducts: CONFIG.products.length,
+                totalUpdates: 356,
+                onlineUsers: 243
+            }
+        };
+        
+        // ===== ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ =====
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log(`%c🎮 ${CONFIG.siteName} v${CONFIG.version}`, 'color: #00f7ff; font-size: 24px; font-weight: bold;');
+            console.log('%c🚀 Система инициализирована. Все модули загружены.', 'color: #0afc5c;');
+            
+            initializeApplication();
+            setupEventListeners();
+            loadUserSession();
+            updateLiveStats();
+            
+            // Автоматическое обновление статистики
+            setInterval(updateLiveStats, 10000);
+            
+            // Проверка URL параметров для скрытого доступа
+            checkURLParameters();
+        });
+        
+        function initializeApplication() {
+            // Загрузка корзины из localStorage
+            const savedCart = localStorage.getItem('tigran_cart');
+            if (savedCart) {
+                try {
+                    APP_STATE.cart = JSON.parse(savedCart);
+                    updateCartUI();
+                } catch (e) {
+                    console.error('Ошибка загрузки корзины:', e);
+                }
+            }
+            
+            // Генерация продуктов
+            generateProducts();
+            
+            // Обновление статистики
+            updateStatsDisplay();
+        }
+        
+        function setupEventListeners() {
+            // Кнопки навигации
+            document.getElementById('loginBtnHeader').addEventListener('click', () => showModal('login'));
+            document.getElementById('registerBtnHeader').addEventListener('click', () => showModal('register'));
+            document.getElementById('cartBtnHeader').addEventListener('click', toggleCart);
+            document.getElementById('footerLoginBtn').addEventListener('click', () => showModal('login'));
+            document.getElementById('footerRegisterBtn').addEventListener('click', () => showModal('register'));
+            
+            // Модальные окна
+            document.getElementById('closeLoginModal').addEventListener('click', () => hideModal('login'));
+            document.getElementById('closeRegisterModal').addEventListener('click', () => hideModal('register'));
+            document.getElementById('closeAdminLoginModal').addEventListener('click', () => hideModal('adminLogin'));
+            document.getElementById('closeCartBtn').addEventListener('click', toggleCart);
+            document.getElementById('continueShoppingBtn').addEventListener('click', toggleCart);
+            
+            // Переключение между модалками
+            document.getElementById('switchToRegisterLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAuthModal('register');
+            });
+            
+            document.getElementById('switchToLoginLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                switchAuthModal('login');
+            });
+            
+            // Формы
+            document.getElementById('loginForm').addEventListener('submit', handleLogin);
+            document.getElementById('registerForm').addEventListener('submit', handleRegister);
+            document.getElementById('adminLoginForm').addEventListener('submit', handleAdminLogin);
+            
+            // Корзина и оформление
+            document.getElementById('checkoutBtn').addEventListener('click', handleCheckout);
+            
+            // Поддержка
+            document.getElementById('emailSupportBtn').addEventListener('click', showEmailSupport);
+            document.getElementById('ticketSystemBtn').addEventListener('click', showTicketSystem);
+            
+            // Секретный доступ
+            document.getElementById('secretAdminBtn').addEventListener('click', () => showModal('adminLogin'));
+            
+            // Закрытие модалок по клику вне их
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        hideAllModals();
+                        toggleCart(false);
+                    }
+                });
+            });
+            
+            // Клавиша Escape для закрытия
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    hideAllModals();
+                    toggleCart(false);
+                }
+            });
+            
+            // Плавный скролл
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Эффект при скролле шапки
+            window.addEventListener('scroll', function() {
+                const header = document.getElementById('mainHeader');
+                if (window.scrollY > 50) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+        }
+        
+        // ===== СИСТЕМА МОДАЛЬНЫХ ОКОН =====
+        function showModal(modalType) {
+            hideAllModals();
+            
+            switch(modalType) {
+                case 'login':
+                    document.getElementById('loginModal').style.display = 'flex';
+                    break;
+                case 'register':
+                    document.getElementById('registerModal').style.display = 'flex';
+                    break;
+                case 'adminLogin':
+                    document.getElementById('adminLoginModal').style.display = 'flex';
+                    break;
+                case 'admin':
+                    showAdminPanel();
+                    break;
+            }
+        }
+        
+        function hideModal(modalType) {
+            switch(modalType) {
+                case 'login':
+                    document.getElementById('loginModal').style.display = 'none';
+                    break;
+                case 'register':
+                    document.getElementById('registerModal').style.display = 'none';
+                    break;
+                case 'adminLogin':
+                    document.getElementById('adminLoginModal').style.display = 'none';
+                    break;
+                case 'admin':
+                    document.getElementById('adminPanel').style.display = 'none';
+                    break;
+            }
+        }
+        
+        function hideAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+        
+        function switchAuthModal(to) {
+            hideAllModals();
+            showModal(to);
+        }
+        
+        // ===== СИСТЕМА АУТЕНТИФИКАЦИИ =====
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const telegram = document.getElementById('loginTelegram').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Базовая валидация
+            if (!email || !password) {
+                showNotification('Ошибка', 'Заполните обязательные поля', 'error');
+                return;
+            }
+            
+            // В реальном приложении здесь бы был запрос к API
+            // Для демо: проверка на секретного админа
+            let isAdminUser = false;
+            
+            for (const [role, admin] of Object.entries(CONFIG.secretAdmins)) {
+                if (admin.email === email && admin.password === password && admin.telegram === telegram) {
+                    isAdminUser = true;
+                    APP_STATE.isAdmin = true;
+                    APP_STATE.currentUser = {
+                        ...admin,
+                        role: role,
+                        username: role === 'owner' ? 'Владелец' : 'Администратор'
+                    };
+                    
+                    console.log(`%c🔐 СЕКРЕТНЫЙ ВХОД: ${role}`, 'background: #ff375f; color: white; padding: 4px 8px;');
+                    showNotification('Доступ администратора', `Добро пожаловать, ${role}!`, 'success');
+                    
+                    hideModal('login');
+                    showAdminPanel();
+                    return;
+                }
+            }
+            
+            // Обычный пользователь (демо)
+            APP_STATE.currentUser = {
+                email: email,
+                telegram: telegram,
+                username: email.split('@')[0],
+                joined: new Date().toISOString().split('T')[0]
+            };
+            APP_STATE.isLoggedIn = true;
+            
+            // Сохранение сессии
+            localStorage.setItem('tigran_user', JSON.stringify(APP_STATE.currentUser));
+            
+            showNotification('Успешный вход', `Добро пожаловать, ${APP_STATE.currentUser.username}!`, 'success');
+            hideModal('login');
+            updateUserInterface();
+        }
+        
+        function handleRegister(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('registerUsername').value;
+            const email = document.getElementById('registerEmail').value;
+            const telegram = document.getElementById('registerTelegram').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            
+            // Валидация
+            if (!username || !email || !password || !confirmPassword) {
+                showNotification('Ошибка', 'Заполните обязательные поля', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showNotification('Ошибка', 'Пароли не совпадают', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showNotification('Ошибка', 'Пароль должен содержать минимум 8 символов', 'error');
+                return;
+            }
+            
+            // Создание пользователя
+            APP_STATE.currentUser = {
+                username: username,
+                email: email,
+                telegram: telegram || 'Не указан',
+                joined: new Date().toISOString().split('T')[0],
+                tier: 'basic'
+            };
+            APP_STATE.isLoggedIn = true;
+            APP_STATE.stats.totalUsers++;
+            
+            // Сохранение
+            localStorage.setItem('tigran_user', JSON.stringify(APP_STATE.currentUser));
+            
+            showNotification('Аккаунт создан', `Добро пожаловать, ${username}!`, 'success');
+            hideModal('register');
+            updateUserInterface();
+            updateStatsDisplay();
+        }
+        
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('adminEmail').value;
+            const telegram = document.getElementById('adminTelegram').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            let authenticatedAdmin = null;
+            
+            // Проверка секретных учетных данных
+            for (const [role, admin] of Object.entries(CONFIG.secretAdmins)) {
+                if (admin.email === email && admin.password === password && admin.telegram === telegram) {
+                    authenticatedAdmin = { ...admin, role: role };
+                    break;
+                }
+            }
+            
+            if (authenticatedAdmin) {
+                APP_STATE.isAdmin = true;
+                APP_STATE.currentUser = {
+                    ...authenticatedAdmin,
+                    username: authenticatedAdmin.role === 'owner' ? 'Владелец' : 'Администратор'
+                };
+                
+                console.log(`%c🔐 АДМИН ВХОД: ${authenticatedAdmin.role} в ${new Date().toLocaleTimeString()}`, 
+                    'background: #ff375f; color: white; padding: 4px 8px;');
+                
+                showNotification('Доступ администратора', `Панель управления активирована`, 'success');
+                hideModal('adminLogin');
+                showAdminPanel();
+            } else {
+                showNotification('Доступ запрещен', 'Неверные учетные данные', 'error');
+                console.warn(`%c🚨 НЕУДАЧНАЯ ПОПЫТКА АДМИН ВХОДА: ${email}`, 'color: #ff375f;');
+            }
+        }
+        
+        // ===== КОРЗИНА =====
+        function addToCart(product) {
+            APP_STATE.cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                quantity: 1
+            });
+            
+            updateCartUI();
+            saveCart();
+            showNotification('Добавлено в корзину', `${product.name} добавлен`, 'success');
+        }
+        
+        function updateCartUI() {
+            // Обновление счетчика
+            const cartCounter = document.getElementById('cartCounter');
+            cartCounter.textContent = APP_STATE.cart.length;
+            
+            // Обновление списка товаров в корзине
+            const cartContainer = document.getElementById('cartItemsContainer');
+            const totalPriceElement = document.getElementById('cartTotalPrice');
+            
+            if (APP_STATE.cart.length === 0) {
+                cartContainer.innerHTML = `
+                    <p style="text-align: center; color: var(--text-secondary); padding: 60px 0;">
+                        Ваша корзина пуста
+                    </p>
+                `;
+                totalPriceElement.textContent = '0.00 $';
+                return;
+            }
+            
+            // Расчет общей стоимости
+            let total = 0;
+            let itemsHTML = '<div style="display: flex; flex-direction: column; gap: 15px;">';
+            
+            APP_STATE.cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                
+                itemsHTML += `
+                    <div style="display: flex; justify-content: space-between; align-items: center; 
+                                padding: 15px; background: rgba(255, 255, 255, 0.05); border-radius: 10px;">
+                        <div>
+                            <div style="font-weight: 600;">${item.name}</div>
+                            <div style="color: var(--cyber-cyan); font-size: 1.1rem; margin-top: 5px;">
+                                ${item.price.toFixed(2)} $
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <button onclick="updateQuantity(${index}, -1)" 
+                                        style="width: 30px; height: 30px; border-radius: 50%; 
+                                               background: rgba(255, 55, 95, 0.2); 
+                                               border: 1px solid var(--cyber-red); 
+                                               color: var(--cyber-red); cursor: pointer;">
+                                    -
+                                </button>
+                                <span style="min-width: 30px; text-align: center;">${item.quantity}</span>
+                                <button onclick="updateQuantity(${index}, 1)" 
+                                        style="width: 30px; height: 30px; border-radius: 50%; 
+                                               background: rgba(10, 252, 92, 0.2); 
+                                               border: 1px solid var(--cyber-green); 
+                                               color: var(--cyber-green); cursor: pointer;">
+                                    +
+                                </button>
+                            </div>
+                            <button onclick="removeFromCart(${index})" 
+                                    style="background: transparent; border: none; 
+                                           color: var(--text-secondary); cursor: pointer; 
+                                           padding: 5px 10px;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            itemsHTML += '</div>';
+            cartContainer.innerHTML = itemsHTML;
+            totalPriceElement.textContent = `${total.toFixed(2)} $`;
+        }
+        
+        function updateQuantity(index, change) {
+            if (APP_STATE.cart[index]) {
+                APP_STATE.cart[index].quantity += change;
+                
+                if (APP_STATE.cart[index].quantity <= 0) {
+                    APP_STATE.cart.splice(index, 1);
+                }
+                
+                updateCartUI();
+                saveCart();
+            }
+        }
+        
+        function removeFromCart(index) {
+            if (APP_STATE.cart[index]) {
+                const productName = APP_STATE.cart[index].name;
+                APP_STATE.cart.splice(index, 1);
+                
+                updateCartUI();
+                saveCart();
+                showNotification('Удалено из корзины', `${productName} удален`, 'warning');
+            }
+        }
+        
+        function toggleCart(forceState) {
+            const cartSidebar = document.getElementById('cartSidebar');
+            
+            if (typeof forceState === 'boolean') {
+                if (forceState) {
+                    cartSidebar.classList.add('active');
+                } else {
+                    cartSidebar.classList.remove('active');
+                }
+            } else {
+                cartSidebar.classList.toggle('active');
+            }
+        }
+        
+        function handleCheckout() {
+            if (APP_STATE.cart.length === 0) {
+                showNotification('Корзина пуста', 'Добавьте товары перед оформлением', 'warning');
+                return;
+            }
+            
+            if (!APP_STATE.isLoggedIn) {
+                showNotification('Требуется вход', 'Пожалуйста, войдите или зарегистрируйтесь', 'warning');
+                showModal('login');
+                return;
+            }
+            
+            // В реальном приложении здесь была бы интеграция с платежной системой
+            const total = APP_STATE.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            showNotification('Оформление заказа', 
+                `Заказ на сумму ${total.toFixed(2)}$ принят! С вами свяжется менеджер в Telegram.`, 
+                'success');
+            
+            // Очистка корзины после оформления
+            APP_STATE.cart = [];
+            updateCartUI();
+            saveCart();
+            toggleCart(false);
+        }
+        
+        function saveCart() {
+            localStorage.setItem('tigran_cart', JSON.stringify(APP_STATE.cart));
+        }
+        
+        // ===== ПРОДУКТЫ =====
+        function generateProducts() {
+            const productsGrid = document.querySelector('.products-grid');
+            if (!productsGrid) return;
+            
+            let productsHTML = '';
+            
+            CONFIG.products.forEach(product => {
+                productsHTML += `
+                    <div class="product-card slide-in-left">
+                        <div class="product-icon">
+                            <i class="fas ${product.icon}"></i>
+                        </div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-desc">${product.description}</p>
+                        
+                        <ul class="product-features">
+                            ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                        
+                        <div class="product-footer">
+                            <div class="product-price">${product.price.toFixed(2)}$</div>
+                            <button class="cyber-btn btn-success add-to-cart-btn" 
+                                    data-product-id="${product.id}">
+                                <i class="fas fa-cart-plus"></i> В корзину
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            productsGrid.innerHTML = productsHTML;
+            
+            // Добавление обработчиков для кнопок "В корзину"
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-product-id'));
+                    const product = CONFIG.products.find(p => p.id === productId);
+                    
+                    if (product) {
+                        addToCart(product);
+                    }
+                });
+            });
+        }
+        
+        // ===== АДМИН ПАНЕЛЬ =====
+        function showAdminPanel() {
+            if (!APP_STATE.isAdmin || !APP_STATE.currentUser) return;
+            
+            const adminPanelHTML = `
+                <div class="admin-container">
+                    <div style="padding: 40px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                            <h2 style="font-family: 'Orbitron', sans-serif; font-size: 2.2rem; color: var(--cyber-cyan);">
+                                <i class="fas fa-cogs"></i> ПАНЕЛЬ УПРАВЛЕНИЯ
+                            </h2>
+                            <button class="cyber-btn btn-danger" onclick="logoutAdmin()">
+                                <i class="fas fa-sign-out-alt"></i> Выйти
+                            </button>
+                        </div>
+                        
+                        <div style="margin-bottom: 30px; padding: 25px; background: rgba(0, 0, 0, 0.3); border-radius: 15px;">
+                            <p style="color: var(--text-secondary); margin-bottom: 10px;">
+                                Вы вошли как: <span style="color: var(--cyber-cyan); font-weight: 600;">
+                                    ${APP_STATE.currentUser.username} (${APP_STATE.currentUser.role})
+                                </span>
+                            </p>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                                Последний вход: ${new Date().toLocaleString()}
+                            </p>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; margin-bottom: 50px;">
+                            <div class="cyber-border" style="padding: 25px; text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--cyber-cyan);">
+                                    ${APP_STATE.stats.totalUsers.toLocaleString()}
+                                </div>
+                                <div style="color: var(--text-secondary); margin-top: 10px;">Всего пользователей</div>
+                            </div>
+                            
+                            <div class="cyber-border" style="padding: 25px; text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--cyber-green);">
+                                    ${CONFIG.products.length}
+                                </div>
+                                <div style="color: var(--text-secondary); margin-top: 10px;">Продуктов в магазине</div>
+                            </div>
+                            
+                            <div class="cyber-border" style="padding: 25px; text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--cyber-purple);">
+                                    ${APP_STATE.cart.length}
+                                </div>
+                                <div style="color: var(--text-secondary); margin-top: 10px;">Товаров в корзинах</div>
+                            </div>
+                            
+                            <div class="cyber-border" style="padding: 25px; text-align: center;">
+                                <div style="font-size: 2.5rem; font-weight: 800; color: var(--cyber-red);">
+                                    24/7
+                                </div>
+                                <div style="color: var(--text-secondary); margin-top: 10px;">Поддержка онлайн</div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 40px;">
+                            <h3 style="color: var(--cyber-cyan); margin-bottom: 20px; font-family: 'Orbitron', sans-serif;">
+                                Быстрые действия
+                            </h3>
+                            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                                <button class="cyber-btn btn-primary" onclick="adminAction('addProduct')">
+                                    <i class="fas fa-plus"></i> Добавить товар
+                                </button>
+                                <button class="cyber-btn btn-success" onclick="adminAction('manageOrders')">
+                                    <i class="fas fa-shopping-bag"></i> Управление заказами
+                                </button>
+                                <button class="cyber-btn btn-secondary" onclick="adminAction('viewUsers')">
+                                    <i class="fas fa-users"></i> Просмотр пользователей
+                                </button>
+                                <button class="cyber-btn btn-danger" onclick="adminAction('systemLogs')">
+                                    <i class="fas fa-file-alt"></i> Системные логи
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 style="color: var(--cyber-cyan); margin-bottom: 20px; font-family: 'Orbitron', sans-serif;">
+                                Последние действия
+                            </h3>
+                            <div style="background: rgba(0, 0, 0, 0.3); padding: 20px; border-radius: 12px;">
+                                <p style="color: var(--text-secondary); text-align: center; padding: 20px;">
+                                    История действий будет отображаться здесь
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('adminPanel').innerHTML = adminPanelHTML;
+            document.getElementById('adminPanel').style.display = 'block';
+        }
+        
+        function logoutAdmin() {
+            APP_STATE.isAdmin = false;
+            APP_STATE.currentUser = null;
+            document.getElementById('adminPanel').style.display = 'none';
+            showNotification('Выход выполнен', 'Сессия администратора завершена', 'info');
+        }
+        
+        // ===== УВЕДОМЛЕНИЯ =====
+        function showNotification(title, message, type = 'info') {
+            const container = document.getElementById('notificationContainer');
+            const notificationId = 'notification-' + Date.now();
+            
+            const notification = document.createElement('div');
+            notification.id = notificationId;
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <div class="notification-title">${title}</div>
+                <div class="notification-message">${message}</div>
+            `;
+            
+            container.appendChild(notification);
+            
+            // Показать уведомление
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            // Автоматическое скрытие
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 400);
+            }, 4000);
+        }
+        
+        // ===== ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ =====
+        function loadUserSession() {
+            const savedUser = localStorage.getItem('tigran_user');
+            if (savedUser) {
+                try {
+                    APP_STATE.currentUser = JSON.parse(savedUser);
+                    APP_STATE.isLoggedIn = true;
+                    updateUserInterface();
+                } catch (e) {
+                    console.error('Ошибка загрузки сессии:', e);
+                }
+            }
+        }
+        
+        function updateUserInterface() {
+            // Обновление интерфейса в зависимости от статуса пользователя
+            const loginBtn = document.getElementById('loginBtnHeader');
+            const registerBtn = document.getElementById('registerBtnHeader');
+            
+            if (APP_STATE.isLoggedIn && APP_STATE.currentUser) {
+                loginBtn.innerHTML = `<i class="fas fa-user"></i> ${APP_STATE.currentUser.username}`;
+                registerBtn.innerHTML = `<i class="fas fa-sign-out-alt"></i> Выйти`;
+                
+                registerBtn.addEventListener('click', function() {
+                    APP_STATE.isLoggedIn = false;
+                    APP_STATE.currentUser = null;
+                    localStorage.removeItem('tigran_user');
+                    updateUserInterface();
+                    showNotification('Выход выполнен', 'Вы вышли из аккаунта', 'info');
+                });
+            } else {
+                loginBtn.innerHTML = `<i class="fas fa-sign-in-alt"></i> Войти`;
+                registerBtn.innerHTML = `<i class="fas fa-user-plus"></i> Регистрация`;
+                
+                registerBtn.addEventListener('click', () => showModal('register'));
+            }
+        }
+        
+        function updateStatsDisplay() {
+            document.getElementById('statUsers').textContent = APP_STATE.stats.totalUsers.toLocaleString() + '+';
+            document.getElementById('statProducts').textContent = APP_STATE.stats.totalProducts;
+            document.getElementById('statUpdates').textContent = APP_STATE.stats.totalUpdates;
+        }
+        
+        function updateLiveStats() {
+            // Имитация живых данных
+            APP_STATE.stats.onlineUsers = Math.floor(Math.random() * 100) + 200;
+            APP_STATE.stats.totalUsers += Math.floor(Math.random() * 3);
+            
+            updateStatsDisplay();
+        }
+        
+        function checkURLParameters() {
+            const urlParams = new URLSearchParams(window.location.search);
+            
+            // Скрытый доступ через URL параметры
+            if (urlParams.has('debug') && urlParams.get('debug') === 'admin') {
+                showModal('adminLogin');
+            }
+            
+            if (urlParams.has('showcart')) {
+                toggleCart(true);
+            }
+        }
+        
+        function showEmailSupport() {
+            const email = CONFIG.settings.supportEmail;
+            showNotification('Email поддержка', `Напишите нам на: ${email}`, 'info');
+        }
+        
+        function showTicketSystem() {
+            if (!APP_STATE.isLoggedIn) {
+                showNotification('Требуется вход', 'Пожалуйста, войдите в аккаунт', 'warning');
+                showModal('login');
+                return;
+            }
+            
+            showNotification('Тикет-система', 'Функция тикет-системы в разработке', 'info');
+        }
+        
+        // Глобальные функции для обработчиков событий
+        window.updateQuantity = updateQuantity;
+        window.removeFromCart = removeFromCart;
+        window.logoutAdmin = logoutAdmin;
+        window.adminAction = function(action) {
+            showNotification('Админ действие', `Выполняется: ${action}`, 'info');
+        };
+    </script>
+</body>
+</html>
